@@ -1,0 +1,119 @@
+{
+  "namespace": "openverb.core",
+  "version": "0.1.0",
+  "description": "Core verb library for basic CRUD and navigation operations",
+  "verbs": [
+    {
+      "name": "create_item",
+      "category": "data",
+      "description": "Create a new item in a logical collection or resource.",
+      "params": {
+        "collection": {
+          "type": "string",
+          "description": "Logical name of the collection, e.g. 'projects', 'tasks'.",
+          "required": true
+        },
+        "data": {
+          "type": "object",
+          "description": "Key-value pairs representing the new item.",
+          "required": true
+        }
+      },
+      "returns": {
+        "type": "object",
+        "description": "The created item with generated ID"
+      }
+    },
+    {
+      "name": "update_item",
+      "category": "data",
+      "description": "Update an existing item in a collection.",
+      "params": {
+        "collection": {
+          "type": "string",
+          "description": "Logical name of the collection.",
+          "required": true
+        },
+        "id": {
+          "type": "string|number",
+          "description": "Identifier of the item to update.",
+          "required": true
+        },
+        "data": {
+          "type": "object",
+          "description": "Key-value pairs to update.",
+          "required": true
+        }
+      },
+      "returns": {
+        "type": "object",
+        "description": "The updated item"
+      }
+    },
+    {
+      "name": "delete_item",
+      "category": "data",
+      "description": "Delete an item from a collection.",
+      "params": {
+        "collection": {
+          "type": "string",
+          "description": "Logical name of the collection.",
+          "required": true
+        },
+        "id": {
+          "type": "string|number",
+          "description": "Identifier of the item to delete.",
+          "required": true
+        }
+      },
+      "returns": {
+        "type": "boolean",
+        "description": "Success status"
+      }
+    },
+    {
+      "name": "navigate",
+      "category": "ui",
+      "description": "Navigate to a different view or resource.",
+      "params": {
+        "target": {
+          "type": "string",
+          "description": "Target view or resource name.",
+          "required": true
+        },
+        "params": {
+          "type": "object",
+          "description": "Optional navigation parameters.",
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "move_item",
+      "category": "data",
+      "description": "Move an item from one location to another within the same collection.",
+      "params": {
+        "collection": {
+          "type": "string",
+          "description": "Logical name of the collection.",
+          "required": true
+        },
+        "id": {
+          "type": "string|number",
+          "description": "Identifier of the item to move.",
+          "required": true
+        },
+        "from": {
+          "type": "string",
+          "description": "Source location or category.",
+          "required": true
+        },
+        "to": {
+          "type": "string",
+          "description": "Destination location or category.",
+          "required": true
+        }
+      }
+    }
+  ]
+}
